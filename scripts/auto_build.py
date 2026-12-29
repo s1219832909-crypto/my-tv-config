@@ -561,16 +561,21 @@ def main() -> int:
         selected_sites.append(site)
         cat_counts[cat] = cat_counts.get(cat, 0) + 1
 
-    # 调整首页顶部顺序（方便在 CupO 左下角不用翻页就能一眼看到）：
-    # 第1位：豆瓣总片单（全网剧/影/漫）
-    # 紧接着：2个高速国内直连动漫专区（稀饭/巴士） + 1个网盘配置中心（扫码登夸克/阿里/UC），再接全部影视与4K网盘！
+    # 调整首页顶部顺序（把实测最稳、自带电影/剧集/动漫全分类的站点放最前）：
+    # 01 豆瓣总片单 -> 02 玩偶哥哥4K（已登网盘，电影/剧集/动漫全有）-> 03 优汐搜搜 -> 04 网盘配置中心 -> 厂长/瓜子/糯米/韩迷/花卷4K...
     home_sites = [s for s in selected_sites if s.get("name") == "🎬 豆瓣片单┃全部分类"]
     rest_sites = [s for s in selected_sites if s.get("name") != "🎬 豆瓣片单┃全部分类"]
-    anime_front = [s for s in rest_sites if any(k in str(s.get("name", "")) for k in ("稀饭", "巴士", "次元"))][:2]
-    anime_front_keys = {s.get("key") for s in anime_front}
-    rest_sites = [s for s in rest_sites if s.get("key") not in anime_front_keys]
+    top_priority_keywords = ("玩偶哥哥", "优汐", "厂长", "瓜子┃不卡", "糯米")
+    top_front: list[dict[str, Any]] = []
+    for kw in top_priority_keywords:
+        for s in rest_sites:
+            if kw in str(s.get("name", "")) and s not in top_front:
+                top_front.append(s)
+                break
+    top_front_keys = {s.get("key") for s in top_front}
+    rest_sites = [s for s in rest_sites if s.get("key") not in top_front_keys]
 
-    selected_sites = home_sites + anime_front + config_center_sites[:1] + rest_sites + config_center_sites[1:]
+    selected_sites = home_sites + top_front[:2] + config_center_sites[:1] + top_front[2:] + rest_sites + config_center_sites[1:]
 
     # 保证首页第 1 顺位是 100% 通用 .jar 分类总站（零 QuickJS 依赖，完美兼容 CupO / Z影视 / 影视仓 / FongMi）
     # 开启 indexs=1，点任意海报自动跨全部健康站聚合搜片秒播！
