@@ -1,0 +1,78 @@
+{
+  "spider": "",
+  "wallpaper": "https://tuapi.eees.cc/api.php?category=fengjing&type=302",
+  "doh": [
+    {
+      "name": "AliDNS",
+      "url": "https://dns.alidns.com/dns-query",
+      "ips": ["223.5.5.5", "223.6.6.6"]
+    },
+    {
+      "name": "DNSPod",
+      "url": "https://doh.pub/dns-query",
+      "ips": ["119.29.29.29", "119.28.28.28"]
+    }
+  ],
+  "sites": [
+    {
+      "key": "template_pan_4k",
+      "name": "🎬 [示例] 4K网盘主力（替换为你挑好的网盘源）",
+      "type": 3,
+      "api": "csp_PanSearch",
+      "jar": "",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 0
+    },
+    {
+      "key": "template_xbpq_anime",
+      "name": "🌸 [方案C梯度1] 自写动漫站模板 (XBPQ)",
+      "type": 3,
+      "api": "csp_XBPQ",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "./rules/xbpq/anime_template.json"
+    },
+    {
+      "key": "template_drpy_drama",
+      "name": "📺 [方案C梯度2] 自写剧集站模板 (drpy JS)",
+      "type": 3,
+      "api": "./rules/js/drpy2.min.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "./rules/js/drama_template.js"
+    }
+  ],
+  "parses": [
+    {
+      "name": "Web聚合",
+      "type": 3,
+      "url": "Web"
+    }
+  ],
+  "rules": [
+    {
+      "name": "常见m3u8切片广告过滤(约5-8秒插播)",
+      "hosts": ["*"],
+      "regex": [
+        "#EXT-X-DISCONTINUITY\\r*\\n*#EXTINF:[5678]\\.[0-9]+,[\\s\\S]*?#EXT-X-DISCONTINUITY"
+      ]
+    }
+  ],
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "qiyi",
+    "mgtv",
+    "bilibili",
+    "bili",
+    "letv",
+    "sohu",
+    "pptv"
+  ],
+  "lives": []
+}

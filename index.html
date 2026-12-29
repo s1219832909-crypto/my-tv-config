@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>创维 85G6D 全自动自愈影院源状态</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --ok: #22c55e; --warn: #f59e0b; --dead: #ef4444; --accent: #38bdf8; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; margin: 0 0 8px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .card { background: var(--card); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+    .url-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    code { background: #0b1220; padding: 8px 10px; border-radius: 8px; color: var(--accent); word-break: break-all; flex: 1; font-size: 0.9rem; }
+    button { background: var(--accent); color: #0b1220; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+    button:active { opacity: 0.85; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .stat { background: #0b1220; border-radius: 10px; padding: 12px; }
+    .stat .num { font-size: 1.4rem; font-weight: 700; }
+    .stat .lbl { color: var(--muted); font-size: 0.82rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #334155; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .ok { background: rgba(34,197,94,0.18); color: var(--ok); }
+    .warn { background: rgba(245,158,11,0.18); color: var(--warn); }
+    .dead { background: rgba(239,68,68,0.18); color: var(--dead); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🎬 创维 85G6D 全自动自愈影院配置站</h1>
+    <div class="sub" id="updated">正在加载云端体检状态...</div>
+
+    <div class="card">
+      <div><strong>FongMi 电视端永久订阅地址（只填这一次，以后永不用改）：</strong></div>
+      <div class="url-box">
+        <code id="bestUrl"></code>
+        <button onclick="copyUrl('bestUrl', this)">复制单仓地址</button>
+      </div>
+      <div style="margin-top:12px;"><strong>备用多仓地址（自动剔除失效仓）：</strong></div>
+      <div class="url-box">
+        <code id="multiUrl"></code>
+        <button onclick="copyUrl('multiUrl', this)">复制多仓地址</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="card">
+      <strong>上游源池实时体检报告</strong>
+      <table>
+        <thead>
+          <tr><th>名称</th><th>状态</th><th>延迟</th><th>站点数</th><th>备注</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const base = window.location.href.replace(/index\.html.*$/, '').replace(/\?.*$/, '').replace(/#.*$/, '');
+    const normalizedBase = base.endsWith('/') ? base : base + '/';
+    document.getElementById('bestUrl').textContent = normalizedBase + 'auto_best.json';
+    document.getElementById('multiUrl').textContent = normalizedBase + 'auto_multi.json';
+
+    function copyUrl(id, btn) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+
+    fetch('./status.json?_=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('updated').textContent =
+          '上次云端自动体检：' + data.updated_at + (data.preserved_previous_best ? '（已启用回滚保护）' : '（每 6 小时自动刷新）');
+        const c = data.category_breakdown || {};
+        document.getElementById('stats').innerHTML = `
+          <div class="stat"><div class="num">${data.healthy_upstreams} / ${data.total_upstreams}</div><div class="lbl">健康上游源</div></div>
+          <div class="stat"><div class="num">${data.selected_sites}</div><div class="lbl">精选融合总站数</div></div>
+          <div class="stat"><div class="num">${c.pan_4k || 0}</div><div class="lbl">4K网盘主力站</div></div>
+          <div class="stat"><div class="num">${c.movie_drama || 0}</div><div class="lbl">国内外剧/电影站</div></div>
+          <div class="stat"><div class="num">${c.anime || 0}</div><div class="lbl">动漫番剧站</div></div>
+        `;
+        document.getElementById('rows').innerHTML = (data.upstreams || []).map(u => {
+          const cls = (u.alive && u.jar_alive) ? 'ok' : (u.alive ? 'warn' : 'dead');
+          const txt = (u.alive && u.jar_alive) ? '健康' : (u.alive ? 'JAR异常' : '不可用');
+          return `<tr>
+            <td>${u.name}</td>
+            <td><span class="badge ${cls}">${txt}</span></td>
+            <td>${u.latency_ms} ms</td>
+            <td>${u.site_count}</td>
+            <td style="color:#94a3b8">${u.error || '正常'}</td>
+          </tr>`;
+        }).join('');
+      })
+      .catch(() => {
+        document.getElementById('updated').textContent = '尚未运行首次自动构建，请先触发 GitHub Actions。';
+      });
+  </script>
+</body>
+</html>

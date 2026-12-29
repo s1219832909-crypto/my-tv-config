@@ -1,0 +1,1 @@
+# 放你缓存的稳定开源 spider.jar 后，运行 4_校验配置并生成MD5.bat 即可自动更新 tv.json 的 md5

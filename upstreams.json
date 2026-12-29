@@ -1,0 +1,69 @@
+{
+  "settings": {
+    "max_sites": 36,
+    "min_healthy_sites": 6,
+    "timeout_sec": 12,
+    "verify_spider_jar": true,
+    "max_sites_per_upstream": 15,
+    "prefer_keywords": {
+      "home_poster": ["热播", "豆瓣", "推荐"],
+      "config_center": ["配置中心", "网盘配置", "玩偶配置"],
+      "pan_4k": ["玩偶", "夸克", "阿里", "云盘", "网盘", "UC", "115", "4K", "4k", "原画", "臻彩", "二小", "木偶", "蜡笔", "虎斑", "欧歌", "闪电", "花卷"],
+      "movie_drama": ["影视", "电影", "剧集", "美剧", "韩剧", "日剧", "蓝光", "秒播", "高清", "厂长", "素白", "南瓜", "瓜子", "低端", "茶杯", "奈飞", "Netflix", "官源", "采集", "耐看"],
+      "anime": ["动漫", "番剧", "樱花", "日漫", "国创", "动画", "次元", "漫", "B站", "哔哩", "萌"]
+    },
+    "exclude_keywords": [
+      "戏曲", "相声", "小品", "评书", "广场舞", "有声", "听书", "儿童", "少儿", "儿歌",
+      "教育", "课堂", "学习", "体育", "球赛", "NBA", "足球", "直播", "MV", "KTV", "唱歌",
+      "短剧", "爽剧", "福利", "伦理", "色", "18+", "公告", "说明", "免责", "教程", "测试",
+      "推送", "本地", "alist", "Alist", "WebDAV"
+    ]
+  },
+  "upstreams": [
+    {
+      "name": "饭太硬主线",
+      "url": "http://www.饭太硬.com/tv",
+      "weight": 100
+    },
+    {
+      "name": "饭太硬备用",
+      "url": "http://www.饭太硬.net/tv",
+      "weight": 98
+    },
+    {
+      "name": "王二小4K网盘仓",
+      "url": "http://tvbox.王二小放牛娃.top",
+      "weight": 97
+    },
+    {
+      "name": "王二小新版备用",
+      "url": "http://new.王二小放牛娃.top",
+      "weight": 94
+    },
+    {
+      "name": "肥猫主线",
+      "url": "http://肥猫.com",
+      "weight": 95
+    },
+    {
+      "name": "摸鱼儿综合仓",
+      "url": "http://我不是.摸鱼儿.top",
+      "weight": 92
+    },
+    {
+      "name": "肥猫备用",
+      "url": "http://肥猫.live",
+      "weight": 90
+    },
+    {
+      "name": "高天流云-0821综合",
+      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0821.json",
+      "weight": 85
+    },
+    {
+      "name": "高天流云-JS规则仓",
+      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+      "weight": 82
+    }
+  ]
+}
