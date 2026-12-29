@@ -33,6 +33,44 @@
       "filterable": 1
     },
     {
+      "key": "Dm84",
+      "name": "🚌巴士┃动漫",
+      "type": 3,
+      "api": "csp_Dm84Guard",
+      "timeout": 10,
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155"
+    },
+    {
+      "key": "AnimeXiFan",
+      "name": "🤡稀饭┃动漫🤡",
+      "type": 3,
+      "api": "csp_AnimeXiFanGuard",
+      "searchable": 1,
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
+      "quickSearch": 1
+    },
+    {
+      "key": "MDrive",
+      "name": "⚙️ 🗂我的云盘┃配置 (饭太硬备用)",
+      "type": 3,
+      "api": "csp_MyDriveGuard",
+      "changeable": 0,
+      "indexs": 0,
+      "searchable": 0,
+      "style": {
+        "type": "oval"
+      },
+      "ext": {
+        "Cloud-drive": "tvfan/Cloud-drive.txt"
+      },
+      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155",
+      "quickSearch": 0
+    },
+    {
       "key": "韩剧",
       "name": "🐱韩迷┃外剧",
       "type": 3,
@@ -258,6 +296,22 @@
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
+      "key": "FishMuou",
+      "name": "🪵┆木偶┆4K",
+      "type": 3,
+      "api": "csp_FishCloud",
+      "searchable": 1,
+      "ext": {
+        "site": [
+          "https://www.muoua.top",
+          "https://333.333291.xyz",
+          "https://666.666291.xyz"
+        ]
+      },
+      "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8",
+      "quickSearch": 1
+    },
+    {
       "key": "yezi",
       "name": "🥥┆椰子┆4K",
       "type": 3,
@@ -292,26 +346,44 @@
       "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
     },
     {
-      "key": "bl",
-      "name": "🤪┆摆烂┆4K",
+      "key": "AnimeAiGongHeGuo",
+      "name": "🤡共和┃动漫🤡",
       "type": 3,
-      "api": "csp_App88",
+      "api": "csp_AnimeAiGongHeGuoGuard",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "AUOyHczQGonJ7u/J/cvTCvsBAi753PRmFiI1cXlwtuB98gse5gpTrl8S5rVYHbc2HLrl2b96Sbj04stmBrgYp2OjQl88wEnxryLqTgVxayX9stW6PWJGFAueGwszvL5raw==",
-      "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
+      "quickSearch": 1
     },
     {
-      "key": "Dm84",
-      "name": "🚌巴士┃动漫",
+      "key": "AnimeVivyTV",
+      "name": "🤡微微┃动漫🤡",
       "type": 3,
-      "api": "csp_Dm84Guard",
-      "timeout": 10,
+      "api": "csp_AnimeVivyTVGuard",
       "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155"
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
+      "quickSearch": 1
+    },
+    {
+      "key": "AnimeCiYuanCheng",
+      "name": "🤡次元┃动漫🤡",
+      "type": 3,
+      "api": "csp_AnimeCiYuanChengGuard",
+      "searchable": 1,
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
+      "quickSearch": 1
+    },
+    {
+      "key": "AnimeAiMoDu",
+      "name": "🤡魔都┃动漫🤡",
+      "type": 3,
+      "api": "csp_AnimeAiMoDuGuard",
+      "searchable": 1,
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
+      "quickSearch": 1
     },
     {
       "key": "bilibili",
@@ -341,81 +413,6 @@
       "filterable": 1,
       "ext": "ATBG41W1m2mRDLr9fzdIKfRVpmAYL+mbD/mGUj3XeoPVt89Wl5ElboadA0GsT43i+IvMc21xkgbwmIQN8itgqYIOrYvlfEfdmqTRM8X/qtsI",
       "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
-    },
-    {
-      "key": "dadun",
-      "name": "😴┆打盹┆动漫",
-      "type": 3,
-      "api": "csp_DaDun",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "AVXGF7sYabpzwMej4jC8b/yC2IK3u+wPzCK998gFsVYw5GbJrXIs/Yr5yvfeX3nslGiWF3/+30M8vCzUQ2pTwR3+5gEk1Vz+Q+aBu0u7wQmj",
-      "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
-    },
-    {
-      "key": "XingHui",
-      "name": "🌠┆星绘┆动漫",
-      "type": 3,
-      "api": "csp_XingHui",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "ext": "AV/UygNtgwmTpZbIyKVEBdpJ4872Ccpxu/cZ2/maJ40kzFNmwRLYY1O27iGT9xQYtOU1sPTJCwvJ6l9TNbm/wPw=",
-      "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
-    },
-    {
-      "key": "nivii",
-      "name": "🐳┆星鲸┆动漫",
-      "type": 3,
-      "api": "csp_XingJing",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": {
-        "mimo": "",
-        "custom": ""
-      },
-      "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
-    },
-    {
-      "key": "XgAnime",
-      "name": "🍉┆西瓜┆动漫",
-      "type": 3,
-      "api": "csp_XgAnime",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
-    },
-    {
-      "key": "Manbo",
-      "name": "🕺┆曼波┆动漫",
-      "type": 3,
-      "api": "csp_AppGet",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "AUzH3yIWvgQkyhQw17uONTsfuN8PupZ/LJdr5C31Y/CWlzSNmarYI5kaJYN5c0p6+Oq0tXuTutQo9MHHytxulL5kmapDuAK5+2NTlpsUgBnr0tOamm69Fwb+jFDQ7VW46qf5EFY+Ea3PHzkpfeObKPM=",
-      "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
-    },
-    {
-      "key": "MDrive",
-      "name": "⚙️ 🗂我的云盘┃配置 (饭太硬备用)",
-      "type": 3,
-      "api": "csp_MyDriveGuard",
-      "changeable": 0,
-      "indexs": 0,
-      "searchable": 0,
-      "style": {
-        "type": "oval"
-      },
-      "ext": {
-        "Cloud-drive": "tvfan/Cloud-drive.txt"
-      },
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155",
-      "quickSearch": 0
     },
     {
       "key": "Wexconfig",

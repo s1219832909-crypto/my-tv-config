@@ -275,11 +275,9 @@ def score_site(site: dict[str, Any], upstream_weight: int, cfg: dict[str, Any]) 
         score += 30
         category = "general"
 
-    # 优先保留可搜索、可快速聚合搜索的站点（电视端自动换源关键！）
-    if site.get("searchable") == 1:
+    # 优先保留可搜索站点（不再因上游省略 quickSearch 字段而惩罚高速主仓）
+    if site.get("searchable", 1) == 1:
         score += 12
-    if site.get("quickSearch") == 1:
-        score += 8
     if site.get("type") == 3:
         score += 10
 
@@ -563,8 +561,16 @@ def main() -> int:
         selected_sites.append(site)
         cat_counts[cat] = cat_counts.get(cat, 0) + 1
 
-    # 把网盘配置中心附在列表末尾（随时可扫码登夸克/阿里/UC，又不影响首页和搜索）
-    selected_sites.extend(config_center_sites)
+    # 调整首页顶部顺序（方便在 CupO 左下角不用翻页就能一眼看到）：
+    # 第1位：豆瓣总片单（全网剧/影/漫）
+    # 紧接着：2个高速国内直连动漫专区（稀饭/巴士） + 1个网盘配置中心（扫码登夸克/阿里/UC），再接全部影视与4K网盘！
+    home_sites = [s for s in selected_sites if s.get("name") == "🎬 豆瓣片单┃全部分类"]
+    rest_sites = [s for s in selected_sites if s.get("name") != "🎬 豆瓣片单┃全部分类"]
+    anime_front = [s for s in rest_sites if any(k in str(s.get("name", "")) for k in ("稀饭", "巴士", "次元"))][:2]
+    anime_front_keys = {s.get("key") for s in anime_front}
+    rest_sites = [s for s in rest_sites if s.get("key") not in anime_front_keys]
+
+    selected_sites = home_sites + anime_front + config_center_sites[:1] + rest_sites + config_center_sites[1:]
 
     # 保证首页第 1 顺位是 100% 通用 .jar 分类总站（零 QuickJS 依赖，完美兼容 CupO / Z影视 / 影视仓 / FongMi）
     # 开启 indexs=1，点任意海报自动跨全部健康站聚合搜片秒播！
