@@ -256,7 +256,9 @@ def score_site(site: dict[str, Any], upstream_weight: int, cfg: dict[str, Any]) 
     if any(k in combined for k in prefs.get("config_center", ["配置中心", "网盘配置"])):
         return upstream_weight + 20, "config_center"
 
-    # 首页免登录高清推荐位（开屏即看，无需登录网盘）
+    # 首页总分类海报墙（优先匹配豆瓣/片单 API，一打开就有电影/电视剧/动漫/综艺全部分类，点片自动全网聚合搜索！）
+    if any(k.lower() in f"{name} {api}".lower() for k in ("doudou", "douban", "片单", "豆瓣")):
+        return upstream_weight + 200, "home"
     if any(k in name for k in prefs.get("home_poster", [])):
         score += 130
         category = "home"
@@ -340,7 +342,8 @@ def main() -> int:
 
     cfg_root = json.loads(UPSTREAMS_FILE.read_text(encoding="utf-8"))
     settings = cfg_root.get("settings", {})
-    upstreams = cfg_root.get("upstreams", [])
+    upstreams = list(cfg_root.get("upstreams", []))
+    discovery_indexes = cfg_root.get("discovery_indexes", [])
     timeout = int(settings.get("timeout_sec", 12))
     verify_jar = bool(settings.get("verify_spider_jar", True))
     max_sites = int(settings.get("max_sites", 36))
@@ -349,7 +352,7 @@ def main() -> int:
 
     print(f"============================================================")
     print(f"  创维 85G6D 全自动找源与自愈构建引擎")
-    print(f"  上游源池: {len(upstreams)} 路 | 目标精选上限: {max_sites} 站")
+    print(f"  固定上游源池: {len(upstreams)} 路 | 动态发现索引: {len(discovery_indexes)} 路 | 目标上限: {max_sites} 站")
     print(f"============================================================\n")
 
     results: list[dict[str, Any]] = []
@@ -365,6 +368,45 @@ def main() -> int:
     healthy_ups = [
         r for r in results if r["alive"] and (r["jar_alive"] or not r["spider"])
     ]
+
+    # 动态全网发现层：当固定源池健康数不足 5 路时，自动从社区维护的 GitHub 聚合索引拉取新源补位！
+    if len(healthy_ups) < 5 and discovery_indexes:
+        print(f"\n[自动发现] 健康核心源仅 {len(healthy_ups)} 路，启动云端动态找源补位...")
+        known_urls = {u["url"].strip() for u in upstreams}
+        discovered: list[dict[str, Any]] = []
+        for idx_cfg in discovery_indexes:
+            idx_url = idx_cfg.get("url", "")
+            cap = int(idx_cfg.get("max_probe", 12))
+            raw, _, _, err = fetch_bytes(idx_url, timeout)
+            if not raw:
+                print(f"  [SKIP] 动态索引暂不可达: {idx_cfg.get('name')} ({err})")
+                continue
+            text = raw.decode("utf-8-sig", errors="ignore")
+            for line in text.splitlines():
+                line = line.strip()
+                if not line or line.startswith("#") or "," not in line:
+                    continue
+                parts = [p.strip() for p in line.split(",") if p.strip()]
+                if len(parts) < 2:
+                    continue
+                d_name = f"自动发现-{parts[0]}"
+                for cand_url in parts[1:]:
+                    if cand_url.startswith(("http://", "https://")) and cand_url not in known_urls:
+                        known_urls.add(cand_url)
+                        discovered.append({"name": d_name, "url": cand_url, "weight": 80})
+                        break
+                if len(discovered) >= cap:
+                    break
+        if discovered:
+            print(f"  -> 新发现 {len(discovered)} 路候选源，正在并发测活...")
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                for fut in concurrent.futures.as_completed([pool.submit(check_one_upstream, u, timeout, verify_jar) for u in discovered]):
+                    r = fut.result()
+                    results.append(r)
+                    if r["alive"] and (r["jar_alive"] or not r["spider"]):
+                        healthy_ups.append(r)
+                        print(f"  [NEW ] {r['name']} ({r['latency_ms']}ms) | 站点数:{r['site_count']} | 已自动补位！")
+
     healthy_ups.sort(key=lambda x: (-x["weight"], x["latency_ms"]))
 
     # 组装候选站点（绑定站点级 jar + 相对路径绝对化）
@@ -494,6 +536,8 @@ def main() -> int:
         site["key"] = k
         seen_keys.add(k)
 
+        if cat == "home":
+            site["name"] = "🎬 豆瓣片单┃全部分类"
         selected_sites.append(site)
         cat_counts[cat] = cat_counts.get(cat, 0) + 1
 

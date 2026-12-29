@@ -6,7 +6,7 @@
     "verify_spider_jar": true,
     "max_sites_per_upstream": 15,
     "prefer_keywords": {
-      "home_poster": ["热播", "豆瓣", "推荐"],
+      "home_poster": ["片单", "豆瓣", "DouDou", "DouBan", "热播", "推荐"],
       "config_center": ["配置中心", "网盘配置", "玩偶配置"],
       "pan_4k": ["玩偶", "夸克", "阿里", "云盘", "网盘", "UC", "115", "4K", "4k", "原画", "臻彩", "二小", "木偶", "蜡笔", "虎斑", "欧歌", "闪电", "花卷"],
       "movie_drama": ["影视", "电影", "剧集", "美剧", "韩剧", "日剧", "蓝光", "秒播", "高清", "厂长", "素白", "南瓜", "瓜子", "低端", "茶杯", "奈飞", "Netflix", "官源", "采集", "耐看"],
@@ -64,6 +64,13 @@
       "name": "高天流云-JS规则仓",
       "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
       "weight": 82
+    }
+  ],
+  "discovery_indexes": [
+    {
+      "name": "tvbox-api-backup聚合索引",
+      "url": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/apilinks.txt",
+      "max_probe": 12
     }
   ]
 }
