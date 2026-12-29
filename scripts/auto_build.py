@@ -286,6 +286,15 @@ def score_site(site: dict[str, Any], upstream_weight: int, cfg: dict[str, Any]) 
     return score, category
 
 
+def is_blocked_for_china_tv(value: Any) -> bool:
+    """国内家庭电视无代理时无法直连 raw.githubusercontent.com / github.com，递归检测过滤"""
+    if value is None:
+        return False
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    low = text.lower()
+    return "raw.githubusercontent.com" in low or "github.com/" in low
+
+
 def check_one_upstream(up: dict[str, Any], timeout: int, verify_jar: bool) -> dict[str, Any]:
     name = up["name"]
     url = up["url"]
@@ -431,11 +440,11 @@ def main() -> int:
         if isinstance(data.get("wallpaper"), str) and data["wallpaper"].startswith("http"):
             wallpaper = data["wallpaper"]
 
-        # 合并解析 parses（最多保留 8 个）
+        # 合并解析 parses（最多保留 8 个，过滤 github 链接）
         for p in data.get("parses", []):
             if isinstance(p, dict) and isinstance(p.get("url"), str):
                 u = p["url"].strip()
-                if u and u not in seen_parse_urls and len(merged_parses) < 8:
+                if u and not is_blocked_for_china_tv(u) and u not in seen_parse_urls and len(merged_parses) < 8:
                     seen_parse_urls.add(u)
                     merged_parses.append(p)
 
@@ -467,6 +476,14 @@ def main() -> int:
                 elif up_spider:
                     site["jar"] = up_spider
 
+            # 关键过滤：剔除任何依赖 raw.githubusercontent.com / github.com 的站点（国内电视无代理必然打不开！）
+            if (
+                is_blocked_for_china_tv(site.get("jar"))
+                or is_blocked_for_china_tv(site.get("api"))
+                or is_blocked_for_china_tv(site.get("ext"))
+            ):
+                continue
+
             # 确保允许聚合搜索（电视端自动搜片切源核心）
             if "searchable" not in site:
                 site["searchable"] = 1
@@ -475,10 +492,15 @@ def main() -> int:
 
             per_up_scored.append((sc, cat, site))
 
+        # 每个上游按分类均衡摘取，避免影视站把同一上游里的优质动漫站挤掉！
         per_up_scored.sort(key=lambda x: -x[0])
-        picked_normal = [x for x in per_up_scored if x[1] != "config_center"][:max_per_up]
-        picked_cfg = [x for x in per_up_scored if x[1] == "config_center"][:1]
-        for sc, cat, site in picked_normal + picked_cfg:
+        per_cat_quota = {"home": 1, "movie_drama": 8, "pan_4k": 6, "anime": 6, "general": 2, "config_center": 1}
+        per_cat_taken: dict[str, int] = {}
+        for sc, cat, site in per_up_scored:
+            q = per_cat_quota.get(cat, 2)
+            if per_cat_taken.get(cat, 0) >= q:
+                continue
+            per_cat_taken[cat] = per_cat_taken.get(cat, 0) + 1
             candidates.append((sc, cat, site, up["name"]))
 
     # 全局去重并平衡分类配额（免登录高清剧/电影与4K网盘、动漫均衡，配置中心放最末尾方便登网盘）
