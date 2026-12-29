@@ -544,23 +544,11 @@ def main() -> int:
     # 把网盘配置中心附在列表末尾（随时可扫码登夸克/阿里/UC，又不影响首页和搜索）
     selected_sites.extend(config_center_sites)
 
-    # 置顶专属细分分类总首页（国产剧 | 美剧 | 韩剧 | 日剧 | 电影 | 国漫 | 日漫 | 综艺）
-    # indexs=1：在首页或任何分类里点中海报，FongMi 自动聚合搜索下方全部健康站点并播放！
-    home_hub_file = ROOT / "rules" / "js" / "home_hub.js"
-    if home_hub_file.exists():
-        # 移除重复的第三方豆瓣/片单占位，保持首页唯一且清爽
-        selected_sites = [s for s in selected_sites if s.get("name") != "🎬 豆瓣片单┃全部分类"]
-        selected_sites.insert(0, {
-            "key": "custom_home_hub",
-            "name": "🎬 精选分类┃国产/美/韩/日/漫/影",
-            "type": 3,
-            "api": "./rules/js/home_hub.js",
-            "indexs": 1,
-            "searchable": 0,
-            "quickSearch": 0,
-            "filterable": 1,
-            "changeable": 0,
-        })
+    # 保证首页第 1 顺位是 100% 通用 .jar 分类总站（零 QuickJS 依赖，完美兼容 CupO / Z影视 / 影视仓 / FongMi）
+    # 开启 indexs=1，点任意海报自动跨全部健康站聚合搜片秒播！
+    if selected_sites and selected_sites[0].get("name") == "🎬 豆瓣片单┃全部分类":
+        selected_sites[0]["indexs"] = 1
+        selected_sites[0]["filterable"] = 1
 
     # 补充自建规则（如果用户在 tv.json 里加了非模板的本地规则，也自动保留在最前面）
     if LOCAL_TV.exists():

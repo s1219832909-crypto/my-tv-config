@@ -21,15 +21,16 @@
   ],
   "sites": [
     {
-      "key": "custom_home_hub",
-      "name": "🎬 精选分类┃国产/美/韩/日/漫/影",
+      "key": "点我切源",
+      "name": "🎬 豆瓣片单┃全部分类",
       "type": 3,
-      "api": "./rules/js/home_hub.js",
+      "api": "csp_DouDouGuard",
       "indexs": 1,
       "searchable": 0,
       "quickSearch": 0,
-      "filterable": 1,
-      "changeable": 0
+      "changeable": 0,
+      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155",
+      "filterable": 1
     },
     {
       "key": "韩剧",
