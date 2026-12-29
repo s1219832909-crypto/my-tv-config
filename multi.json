@@ -1,12 +1,12 @@
 {
   "urls": [
     {
-      "name": "⭐ 创维85G6D 私人精选仓",
-      "url": "https://你的用户名.github.io/仓库名/tv.json"
+      "name": "⭐ 创维85G6D 全自动自愈仓",
+      "url": "https://s1219832909-crypto.github.io/my-tv-config/auto_best.json"
     },
     {
-      "name": "🛟 备用公开仓（请从测活清单填入1个稳定单仓地址）",
-      "url": "https://example.com/backup_tv.json"
+      "name": "🛟 备用公开仓（饭太硬备用）",
+      "url": "http://www.饭太硬.net/tv"
     }
   ]
 }
