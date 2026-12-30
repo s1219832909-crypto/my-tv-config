@@ -34,46 +34,36 @@
     },
     {
       "key": "玩偶",
-      "name": "👽玩偶哥哥┃4K弹幕",
+      "name": "💓‍玩偶┃4K💓‍",
       "type": 3,
-      "api": "csp_WoGGGuard",
-      "timeout": 30,
+      "api": "csp_AiNewWoggGuard",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "ext": {
-        "Cloud-drive": "tvfan/Cloud-drive.txt"
-      },
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155"
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
-      "key": "UC",
-      "name": "🌈优汐┃搜搜",
+      "key": "花卷",
+      "name": "💓花卷┃4K💓‍",
       "type": 3,
-      "api": "csp_UuSsGuard",
+      "api": "csp_AiNewHuaJuanGuard",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "ext": {
-        "Cloud-drive": "tvfan/Cloud-drive.txt"
-      },
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155"
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
-      "key": "MDrive",
-      "name": "⚙️ 🗂我的云盘┃配置 (饭太硬备用)",
+      "key": "Wexconfig",
+      "name": "⚙️ 🐮配置┃中心🐮 (王二小4K网盘仓)",
       "type": 3,
-      "api": "csp_MyDriveGuard",
+      "api": "csp_PanConfigGuard",
+      "searchable": 0,
       "changeable": 0,
       "indexs": 0,
-      "searchable": 0,
       "style": {
-        "type": "oval"
+        "type": "list"
       },
-      "ext": {
-        "Cloud-drive": "tvfan/Cloud-drive.txt"
-      },
-      "jar": "https://xiuxiu-pro-new.meitudata.com/posters/f416b8c754c5fd75b8848d0081b4d821.jpg;md5;9d27dfc2e257edd2f1a0f34a115be155",
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -215,24 +205,35 @@
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
-      "key": "花卷",
-      "name": "💓花卷┃4K💓‍",
+      "key": "賤賤",
+      "name": "💥贱片┃秒播💥",
       "type": 3,
-      "api": "csp_AiNewHuaJuanGuard",
+      "api": "csp_WexAiJianPianGuard",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
-      "key": "玩偶_2",
-      "name": "💓‍玩偶┃4K💓‍",
+      "name": "🚀┃金牌┃秒播",
+      "key": "JinPai",
       "type": 3,
-      "api": "csp_AiNewWoggGuard",
+      "api": "csp_JinPaiAmns",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 0,
-      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
+      "changeable": 1,
+      "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591"
+    },
+    {
+      "name": "🚀┃冬天┃秒播",
+      "key": "NewGrV2",
+      "type": 3,
+      "api": "csp_NewGrV2Amns",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": "NewGrV2",
+      "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591"
     },
     {
       "key": "AiNewGuanYing",
@@ -275,51 +276,44 @@
       "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
-      "name": "🌟┃木偶┃4 K",
-      "key": "moWobg",
+      "key": "AiNewMuOu",
+      "name": "💓木偶┃4K💓",
       "type": 3,
-      "api": "csp_WobgAmns",
+      "api": "csp_AiNewMuOuGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 1,
-      "ext": "moWobg",
-      "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591"
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
-      "name": "💎┃蜡笔┃4 K",
-      "key": "lbWobg",
+      "key": "AiNewDuoDuo",
+      "name": "💓多多┃4K💓",
       "type": 3,
-      "api": "csp_WobgAmns",
+      "api": "csp_AiNewDuoDuoGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 1,
-      "ext": "lbWobg",
-      "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591"
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
-      "name": "💎️┃闪电┃4 K",
-      "key": "sdWobg",
+      "key": "AiNewKuaiYing",
+      "name": "💓快影┃4K💓",
       "type": 3,
-      "api": "csp_WobgAmns",
+      "api": "csp_AiNewKuaiYingGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 1,
-      "ext": "sdWobg",
-      "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591"
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
-      "key": "yezi",
-      "name": "🥥┆椰子┆4K",
+      "key": "AiNewLaBi",
+      "name": "💓蜡笔┃4K💓",
       "type": 3,
-      "api": "csp_YeZi",
+      "api": "csp_AiNewLaBiGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 0,
-      "ext": {
-        "host": "https://yezi1.xn--vhq504a1oxpsijky.com",
-        "search_domain": "https://yezi2.xn--vhq504a1oxpsijky.com"
-      },
-      "jar": "https://qiniu.gongxueyun.com/upload/5077494/2026-12-27/leave/354761303_2_1798397097418.jar;md5;d0f1cc355d1650c763568b79963658b8"
+      "changeable": 0,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AnimeAiGongHeGuo",
@@ -398,30 +392,6 @@
       "quickSearch": 1,
       "changeable": 1,
       "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591"
-    },
-    {
-      "name": "🐱┃贝斯┃动漫",
-      "key": "DMbus",
-      "type": 3,
-      "api": "csp_DMbusAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "jar": "https://nos.netease.com/vcloud-statistic/nrtc/20d9be9e-6e7e-4810-b28a-5be787f56862.png;md5;dc6d6433008fb2f09b6ba75751a08591"
-    },
-    {
-      "key": "Wexconfig",
-      "name": "⚙️ 🐮配置┃中心🐮 (王二小4K网盘仓)",
-      "type": 3,
-      "api": "csp_PanConfigGuard",
-      "searchable": 0,
-      "changeable": 0,
-      "indexs": 0,
-      "style": {
-        "type": "list"
-      },
-      "jar": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
-      "quickSearch": 0
     }
   ],
   "parses": [

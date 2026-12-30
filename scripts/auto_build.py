@@ -482,6 +482,10 @@ def main() -> int:
             ):
                 continue
 
+            # 统一网盘登录入口：4K 网盘站与配置中心只保留「王二小」这一套（8+个4K站共用唯一1个配置中心，彻底告别多套重复登录！）
+            if cat in ("pan_4k", "config_center") and "王二小" not in up["name"]:
+                continue
+
             # 确保允许聚合搜索（电视端自动搜片切源核心）
             if "searchable" not in site:
                 site["searchable"] = 1
@@ -492,7 +496,7 @@ def main() -> int:
 
         # 每个上游按分类均衡摘取，避免影视站把同一上游里的优质动漫站挤掉！
         per_up_scored.sort(key=lambda x: -x[0])
-        per_cat_quota = {"home": 1, "movie_drama": 8, "pan_4k": 6, "anime": 6, "general": 2, "config_center": 1}
+        per_cat_quota = {"home": 1, "movie_drama": 8, "pan_4k": 10, "anime": 6, "general": 2, "config_center": 1}
         per_cat_taken: dict[str, int] = {}
         for sc, cat, site in per_up_scored:
             q = per_cat_quota.get(cat, 2)
@@ -509,7 +513,7 @@ def main() -> int:
     seen_sig: set[tuple[str, str]] = set()
     seen_names: set[str] = set()
     cat_counts: dict[str, int] = {"home": 0, "movie_drama": 0, "pan_4k": 0, "anime": 0, "general": 0, "config_center": 0}
-    cat_caps = {"home": 1, "movie_drama": 13, "pan_4k": 12, "anime": 8, "general": 2, "config_center": 2}
+    cat_caps = {"home": 1, "movie_drama": 16, "pan_4k": 10, "anime": 8, "general": 0, "config_center": 1}
 
     for sc, cat, site, up_name in candidates:
         if cat == "config_center":
@@ -561,11 +565,11 @@ def main() -> int:
         selected_sites.append(site)
         cat_counts[cat] = cat_counts.get(cat, 0) + 1
 
-    # 调整首页顶部顺序（把实测最稳、自带电影/剧集/动漫全分类的站点放最前）：
-    # 01 豆瓣总片单 -> 02 玩偶哥哥4K（已登网盘，电影/剧集/动漫全有）-> 03 优汐搜搜 -> 04 网盘配置中心 -> 厂长/瓜子/糯米/韩迷/花卷4K...
+    # 调整首页顶部顺序（把最稳、最常用的放最前面）：
+    # 01 豆瓣总片单 -> 02 玩偶4K / 03 花卷4K（统一走王二小唯一配置中心）-> 04 唯一网盘配置中心 -> 厂长/瓜子/糯米/韩迷等免登录秒播主力...
     home_sites = [s for s in selected_sites if s.get("name") == "🎬 豆瓣片单┃全部分类"]
     rest_sites = [s for s in selected_sites if s.get("name") != "🎬 豆瓣片单┃全部分类"]
-    top_priority_keywords = ("玩偶哥哥", "优汐", "厂长", "瓜子┃不卡", "糯米")
+    top_priority_keywords = ("玩偶", "花卷", "厂长", "瓜子┃不卡", "糯米")
     top_front: list[dict[str, Any]] = []
     for kw in top_priority_keywords:
         for s in rest_sites:
@@ -575,7 +579,7 @@ def main() -> int:
     top_front_keys = {s.get("key") for s in top_front}
     rest_sites = [s for s in rest_sites if s.get("key") not in top_front_keys]
 
-    selected_sites = home_sites + top_front[:2] + config_center_sites[:1] + top_front[2:] + rest_sites + config_center_sites[1:]
+    selected_sites = home_sites + top_front[:2] + config_center_sites[:1] + top_front[2:] + rest_sites
 
     # 保证首页第 1 顺位是 100% 通用 .jar 分类总站（零 QuickJS 依赖，完美兼容 CupO / Z影视 / 影视仓 / FongMi）
     # 开启 indexs=1，点任意海报自动跨全部健康站聚合搜片秒播！
