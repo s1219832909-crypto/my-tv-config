@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30 15:06:11 +08:00",
-  "healthy_upstreams": 8,
-  "total_upstreams": 11,
+  "updated_at": "2026-12-30 22:47:06 +08:00",
+  "healthy_upstreams": 9,
+  "total_upstreams": 12,
   "selected_sites": 35,
   "category_breakdown": {
     "home": 1,
@@ -14,11 +14,20 @@
   "preserved_previous_best": false,
   "upstreams": [
     {
+      "name": "王二小新版备用",
+      "url": "http://new.王二小放牛娃.top",
+      "alive": true,
+      "jar_alive": true,
+      "latency_ms": 417,
+      "site_count": 99,
+      "error": ""
+    },
+    {
       "name": "王二小4K网盘仓",
       "url": "http://tvbox.王二小放牛娃.top",
       "alive": true,
       "jar_alive": true,
-      "latency_ms": 836,
+      "latency_ms": 639,
       "site_count": 99,
       "error": ""
     },
@@ -27,25 +36,7 @@
       "url": "https://9280.kstore.vip/aiwex.json",
       "alive": true,
       "jar_alive": true,
-      "latency_ms": 883,
-      "site_count": 99,
-      "error": ""
-    },
-    {
-      "name": "饭太硬备用",
-      "url": "http://www.饭太硬.net/tv",
-      "alive": true,
-      "jar_alive": true,
-      "latency_ms": 977,
-      "site_count": 49,
-      "error": ""
-    },
-    {
-      "name": "王二小新版备用",
-      "url": "http://new.王二小放牛娃.top",
-      "alive": true,
-      "jar_alive": true,
-      "latency_ms": 1059,
+      "latency_ms": 807,
       "site_count": 99,
       "error": ""
     },
@@ -54,8 +45,26 @@
       "url": "http://www.英格里希嗷呜.top/tv",
       "alive": true,
       "jar_alive": true,
-      "latency_ms": 1440,
+      "latency_ms": 1251,
       "site_count": 88,
+      "error": ""
+    },
+    {
+      "name": "饭太硬备用",
+      "url": "http://www.饭太硬.net/tv",
+      "alive": true,
+      "jar_alive": true,
+      "latency_ms": 1423,
+      "site_count": 49,
+      "error": ""
+    },
+    {
+      "name": "饭太硬CC镜像",
+      "url": "http://www.饭太硬.cc/tv",
+      "alive": true,
+      "jar_alive": true,
+      "latency_ms": 2387,
+      "site_count": 49,
       "error": ""
     },
     {
@@ -63,7 +72,7 @@
       "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
       "alive": true,
       "jar_alive": true,
-      "latency_ms": 1776,
+      "latency_ms": 2580,
       "site_count": 298,
       "error": ""
     },
@@ -72,7 +81,7 @@
       "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0821.json",
       "alive": true,
       "jar_alive": true,
-      "latency_ms": 1846,
+      "latency_ms": 2712,
       "site_count": 86,
       "error": ""
     },
@@ -81,7 +90,7 @@
       "url": "http://我不是.摸鱼儿.top",
       "alive": true,
       "jar_alive": true,
-      "latency_ms": 2102,
+      "latency_ms": 3416,
       "site_count": 100,
       "error": ""
     },
@@ -90,7 +99,7 @@
       "url": "http://肥猫.com",
       "alive": false,
       "jar_alive": false,
-      "latency_ms": 1826,
+      "latency_ms": 306,
       "site_count": 0,
       "error": "拉取成功但未能解析出有效 sites 配置"
     },
@@ -99,7 +108,7 @@
       "url": "http://肥猫.live",
       "alive": false,
       "jar_alive": false,
-      "latency_ms": 1939,
+      "latency_ms": 2142,
       "site_count": 0,
       "error": "拉取成功但未能解析出有效 sites 配置"
     },
@@ -108,7 +117,7 @@
       "url": "http://www.饭太硬.com/tv",
       "alive": false,
       "jar_alive": false,
-      "latency_ms": 5086,
+      "latency_ms": 5020,
       "site_count": 0,
       "error": "HTTP Error 502: Bad Gateway"
     }

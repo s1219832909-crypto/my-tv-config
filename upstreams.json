@@ -31,6 +31,11 @@
       "weight": 98
     },
     {
+      "name": "饭太硬CC镜像",
+      "url": "http://www.饭太硬.cc/tv",
+      "weight": 96
+    },
+    {
       "name": "王二小4K网盘仓",
       "url": "http://tvbox.王二小放牛娃.top",
       "weight": 97
@@ -78,9 +83,14 @@
   ],
   "discovery_indexes": [
     {
-      "name": "tvbox-api-backup聚合索引",
+      "name": "tvbox-api-backup自动雷达",
       "url": "https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/apilinks.txt",
-      "max_probe": 12
+      "max_probe": 15
+    },
+    {
+      "name": "tvyuan每小时多仓雷达",
+      "url": "https://raw.githubusercontent.com/25175/tvyuan/main/tvbox_multi.json",
+      "max_probe": 15
     }
   ]
 }

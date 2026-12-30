@@ -376,41 +376,65 @@ def main() -> int:
         r for r in results if r["alive"] and (r["jar_alive"] or not r["spider"])
     ]
 
-    # 动态全网发现层：当固定源池健康数不足 5 路时，自动从社区维护的 GitHub 聚合索引拉取新源补位！
-    if len(healthy_ups) < 5 and discovery_indexes:
-        print(f"\n[自动发现] 健康核心源仅 {len(healthy_ups)} 路，启动云端动态找源补位...")
+    # 动态全网发现雷达：当有效国内CDN上游不足 5 路时，自动从多个社区持续维护的雷达索引拉取最新域名并发测活补位（彻底免人工找源！）
+    china_healthy = [r for r in healthy_ups if not is_blocked_for_china_tv(r.get("spider"))]
+    if len(china_healthy) < 5 and discovery_indexes:
+        print(f"\n[自动巡航雷达] 有效国内CDN源仅 {len(china_healthy)} 路，自动全网扫描社区雷达补位...")
         known_urls = {u["url"].strip() for u in upstreams}
         discovered: list[dict[str, Any]] = []
         for idx_cfg in discovery_indexes:
             idx_url = idx_cfg.get("url", "")
-            cap = int(idx_cfg.get("max_probe", 12))
+            cap = int(idx_cfg.get("max_probe", 15))
             raw, _, _, err = fetch_bytes(idx_url, timeout)
             if not raw:
-                print(f"  [SKIP] 动态索引暂不可达: {idx_cfg.get('name')} ({err})")
+                print(f"  [SKIP] 动态雷达暂不可达: {idx_cfg.get('name')} ({err})")
                 continue
-            text = raw.decode("utf-8-sig", errors="ignore")
-            for line in text.splitlines():
-                line = line.strip()
-                if not line or line.startswith("#") or "," not in line:
-                    continue
-                parts = [p.strip() for p in line.split(",") if p.strip()]
-                if len(parts) < 2:
-                    continue
-                d_name = f"自动发现-{parts[0]}"
-                for cand_url in parts[1:]:
-                    if cand_url.startswith(("http://", "https://")) and cand_url not in known_urls:
-                        known_urls.add(cand_url)
-                        discovered.append({"name": d_name, "url": cand_url, "weight": 80})
+            text = raw.decode("utf-8-sig", errors="ignore").strip()
+            added_this = 0
+            # 格式 1：多仓 JSON {"urls": [{"name": "...", "url": "..."}]}
+            if text.startswith("{"):
+                try:
+                    jobj = json.loads(strip_jsonc(text))
+                    for item in jobj.get("urls", []):
+                        if not isinstance(item, dict):
+                            continue
+                        cand_url = str(item.get("url") or "").strip()
+                        if cand_url.startswith(("http://", "https://")) and cand_url not in known_urls:
+                            known_urls.add(cand_url)
+                            discovered.append({"name": f"雷达-{item.get('name', '新源')}", "url": cand_url, "weight": 80})
+                            added_this += 1
+                            if added_this >= cap:
+                                break
+                except Exception:
+                    pass
+            # 格式 2：TXT（每行 名称,URL1,URL2 或纯 URL）
+            if added_this == 0:
+                for line in text.splitlines():
+                    line = line.strip()
+                    if not line or line.startswith("#"):
+                        continue
+                    if "," in line:
+                        parts = [p.strip() for p in line.split(",") if p.strip()]
+                        if len(parts) < 2:
+                            continue
+                        d_name, url_list = f"雷达-{parts[0]}", parts[1:]
+                    else:
+                        d_name, url_list = "雷达-新源", [line]
+                    for cand_url in url_list:
+                        if cand_url.startswith(("http://", "https://")) and cand_url not in known_urls:
+                            known_urls.add(cand_url)
+                            discovered.append({"name": d_name, "url": cand_url, "weight": 80})
+                            added_this += 1
+                            break
+                    if added_this >= cap:
                         break
-                if len(discovered) >= cap:
-                    break
         if discovered:
-            print(f"  -> 新发现 {len(discovered)} 路候选源，正在并发测活...")
+            print(f"  -> 雷达自动发现 {len(discovered)} 路新候选源，正在并发深度测活...")
             with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
                 for fut in concurrent.futures.as_completed([pool.submit(check_one_upstream, u, timeout, verify_jar) for u in discovered]):
                     r = fut.result()
                     results.append(r)
-                    if r["alive"] and (r["jar_alive"] or not r["spider"]):
+                    if r["alive"] and (r["jar_alive"] or not r["spider"]) and not is_blocked_for_china_tv(r.get("spider")):
                         healthy_ups.append(r)
                         print(f"  [NEW ] {r['name']} ({r['latency_ms']}ms) | 站点数:{r['site_count']} | 已自动补位！")
 
