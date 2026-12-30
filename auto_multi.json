@@ -5,27 +5,35 @@
       "url": "./auto_best.json"
     },
     {
-      "name": "✅ 饭太硬备用 (732ms)",
+      "name": "✅ 饭太硬备用 (805ms)",
       "url": "http://www.饭太硬.net/tv"
     },
     {
-      "name": "✅ 王二小4K网盘仓 (823ms)",
+      "name": "✅ 王二小4K网盘仓 (1128ms)",
       "url": "http://tvbox.王二小放牛娃.top"
     },
     {
-      "name": "✅ 王二小新版备用 (1260ms)",
+      "name": "✅ 王二小kstore直链 (880ms)",
+      "url": "https://9280.kstore.vip/aiwex.json"
+    },
+    {
+      "name": "✅ 王二小新版备用 (609ms)",
       "url": "http://new.王二小放牛娃.top"
     },
     {
-      "name": "✅ 摸鱼儿综合仓 (2915ms)",
+      "name": "✅ 嗷呜综合仓 (898ms)",
+      "url": "http://www.英格里希嗷呜.top/tv"
+    },
+    {
+      "name": "✅ 摸鱼儿综合仓 (2368ms)",
       "url": "http://我不是.摸鱼儿.top"
     },
     {
-      "name": "✅ 高天流云-0821综合 (689ms)",
+      "name": "✅ 高天流云-0821综合 (2048ms)",
       "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0821.json"
     },
     {
-      "name": "✅ 高天流云-JS规则仓 (665ms)",
+      "name": "✅ 高天流云-JS规则仓 (2896ms)",
       "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
     }
   ]
