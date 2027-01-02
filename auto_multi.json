@@ -1,0 +1,44 @@
+{
+  "urls": [
+    {
+      "name": "⚡ 全自动精选融合仓 (35站·每日自愈)",
+      "url": "./auto_best.json"
+    },
+    {
+      "name": "✅ 饭太硬备用 (664ms)",
+      "url": "http://www.饭太硬.net/tv"
+    },
+    {
+      "name": "✅ 王二小4K网盘仓 (1021ms)",
+      "url": "http://tvbox.王二小放牛娃.top"
+    },
+    {
+      "name": "✅ 饭太硬CC镜像 (305ms)",
+      "url": "http://www.饭太硬.cc/tv"
+    },
+    {
+      "name": "✅ 王二小kstore直链 (386ms)",
+      "url": "https://9280.kstore.vip/aiwex.json"
+    },
+    {
+      "name": "✅ 王二小新版备用 (1031ms)",
+      "url": "http://new.王二小放牛娃.top"
+    },
+    {
+      "name": "✅ 嗷呜综合仓 (2041ms)",
+      "url": "http://www.英格里希嗷呜.top/tv"
+    },
+    {
+      "name": "✅ 摸鱼儿综合仓 (2724ms)",
+      "url": "http://我不是.摸鱼儿.top"
+    },
+    {
+      "name": "✅ 高天流云-0821综合 (24ms)",
+      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0821.json"
+    },
+    {
+      "name": "✅ 高天流云-JS规则仓 (69ms)",
+      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
+    }
+  ]
+}
